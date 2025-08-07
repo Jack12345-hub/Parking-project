@@ -137,25 +137,3 @@ function fetchParking(lat, lon) {
       });
     });
 }
-
-const tabs = {
-  "tab-realtime": "content-realtime",
-  "tab-prediction": "content-prediction",
-  "tab-insight": "content-insight"
-};
-
-Object.keys(tabs).forEach(tabId => {
-  document.getElementById(tabId).addEventListener("click", (e) => {
-    e.preventDefault();
-
-    // Toggle active tab
-    Object.keys(tabs).forEach(id => {
-      document.getElementById(id).classList.remove("active");
-      document.getElementById(tabs[id]).classList.add("d-none");
-    });
-
-    // Activate clicked tab
-    document.getElementById(tabId).classList.add("active");
-    document.getElementById(tabs[tabId]).classList.remove("d-none");
-  });
-});
